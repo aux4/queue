@@ -212,3 +212,16 @@ test -f /tmp/queue-injection-marker && echo INJECTED || echo safe
 ````expect
 safe
 ````
+
+### preserve quoted JSON embedded in message text through send and lease
+
+````execute
+printf '%s' '{"event":{"text":"Slack context: {\"displayName\":\"Jess\"}\nhello"}}' | aux4 queue send --provider repository --db .queue.db --name wq --group chat >/dev/null
+aux4 queue lease --provider repository --db .queue.db --name wq --visibility 30 | jq -r '.[0] | .group, .body.event.text'
+````
+
+````expect
+chat
+Slack context: {"displayName":"Jess"}
+hello
+````

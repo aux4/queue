@@ -1189,11 +1189,7 @@
         {
           "name": "send",
           "execute": [
-            "nout:${packageDir}/aux4-queue table-name values(name)",
-            "set:table=${response}",
-            "nout:stdin:cat",
-            "set:queueData={\"body\":${response},\"group\":\"${group}\",\"attempts\":0}",
-            "aux4 repository write value(table) --db value(db) --data value(queueData)"
+            "stdin:${packageDir}/aux4-queue repository-send values(name, group, db)"
           ],
           "private": true,
           "help": {

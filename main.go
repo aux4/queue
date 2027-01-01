@@ -39,6 +39,11 @@ func main() {
 		nackMessage(args)
 	case "dlq":
 		listDLQ(args)
+	case "repository-send":
+		if err := sendRepository(args); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
 	case "table-name":
 		tableName(args)
 	default:
